@@ -68,11 +68,14 @@ header.site.scrolled .wrap{height:66px}
 .brand{display:flex;flex-direction:column;line-height:1}
 .brand .name{font-family:"Cinzel",serif;font-size:26px;font-weight:600;color:var(--espresso);letter-spacing:.14em}
 .brand .sub{font-family:"Playfair Display",serif;font-style:italic;font-size:15px;color:var(--chilli);margin-top:3px;letter-spacing:.04em}
-nav.main{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:700;letter-spacing:.03em}
-nav.main a{position:relative;padding:6px 0}
-nav.main a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--turmeric);transition:width .35s var(--ease)}
-nav.main a:not(.btn):hover::after{width:100%}
-nav.main a:hover{color:var(--chilli)}
+.navbar{background:#e6cf86;border-top:1px solid rgba(74,15,28,.1);border-bottom:1px solid rgba(74,15,28,.12)}
+nav.main{display:flex;align-items:stretch;justify-content:space-between;max-width:1220px;margin:0 auto;padding:0 12px;height:52px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+nav.main a{position:relative;display:flex;align-items:center;padding:0 16px;color:var(--espresso);white-space:nowrap;transition:background .3s,color .3s}
+nav.main a::after{content:none}
+nav.main a:hover{color:var(--chilli);background:rgba(74,15,28,.06)}
+nav.main a.active{background:var(--cocoa);color:var(--saffron)}
+nav.main .dd{position:relative;display:flex;align-items:stretch}
+.dd .menu a{text-transform:none;letter-spacing:0}
 .nav-toggle{display:none}
 .burger{display:none;cursor:pointer;width:28px;height:20px;flex-direction:column;justify-content:space-between}
 .burger span{display:block;height:2px;background:var(--espresso)}
@@ -148,7 +151,8 @@ section{padding:112px 0;position:relative}
 
 /* signature spices */
 .popular{background:var(--sand);overflow:hidden}
-.popular .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:84px;align-items:center;position:relative;z-index:2}
+.popular .wrap{position:relative;z-index:2}
+.popular .fold-body{display:grid;grid-template-columns:.9fr 1.1fr;gap:84px;align-items:center}
 .popular h2{font-size:clamp(40px,4.6vw,62px);margin:14px 0 18px}
 .popular h2{font-size:clamp(48px,5.4vw,72px);line-height:1.02;margin:14px 0 4px;color:var(--espresso)}
 .popular h2 em{color:var(--chilli);font-style:italic;font-weight:500}
@@ -178,7 +182,8 @@ section{padding:112px 0;position:relative}
 
 /* story */
 .story{background:var(--cocoa);color:var(--cream);overflow:hidden}
-.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start;position:relative;z-index:2}
+.story .wrap{position:relative;z-index:2}
+.story .fold-body{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
 .story h2{font-size:clamp(42px,5.2vw,68px);margin:14px 0 26px;color:var(--cream)}
 .story h2 em{color:var(--saffron);font-style:italic;font-weight:500}
 .story p{color:rgba(247,236,213,.8);margin-bottom:18px;font-size:15.5px}
@@ -242,10 +247,12 @@ footer .bottom{margin-top:64px;padding-top:26px;border-top:1px solid rgba(176,13
 
 /* responsive */
 @media (max-width:1000px){
-  nav.main{display:none;position:absolute;top:78px;left:0;right:0;background:var(--parchment);flex-direction:column;align-items:flex-start;padding:26px 28px;gap:18px;border-bottom:1px solid rgba(74,15,28,.12);box-shadow:0 20px 40px rgba(31,18,10,.12)}
+  .navbar{display:none;position:absolute;top:78px;left:0;right:0;background:var(--parchment);border-bottom:1px solid rgba(74,15,28,.12);box-shadow:0 20px 40px rgba(31,18,10,.12)}
+  nav.main{flex-direction:column;align-items:stretch;height:auto;max-width:none;padding:12px 16px}
+  nav.main a{padding:14px 12px;border-bottom:1px solid rgba(74,15,28,.08)}
   .burger{display:flex}
-  .nav-toggle:checked ~ nav.main{display:flex}
-  .popular .wrap,.story .wrap{grid-template-columns:1fr;gap:56px}
+  .nav-toggle:checked ~ .navbar{display:block}
+  .popular .fold-body,.story .fold-body{grid-template-columns:1fr;gap:56px}
   .hero{min-height:620px}
   .hero .wrap{padding-top:80px;padding-bottom:120px}
   .hero .badge{display:none}
@@ -410,6 +417,27 @@ section[id]{scroll-margin-top:90px}
 .pd-side a.on{background:var(--chilli);color:#fff}
 @media(max-width:1000px){.pgrid{grid-template-columns:repeat(3,1fr)}.pd{grid-template-columns:1fr}}
 @media(max-width:700px){.pgrid{grid-template-columns:repeat(2,1fr);gap:34px 16px}.pc-ph{width:130px;height:130px}.pcard h3{font-size:18px}}
+
+/* Collapsible main-page sections */
+.fold{width:100%}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:6px 0 22px;border-bottom:1px solid rgba(74,15,28,.16)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::marker{content:""}
+.fold .fold-title{display:block;flex:1;min-width:0}
+.fold>summary .eyebrow{margin-bottom:10px}
+.fold>summary h2{margin:0;font-size:clamp(34px,4vw,54px);line-height:1.08}
+.fold>summary:focus-visible{outline:2px solid var(--turmeric);outline-offset:6px}
+.story .fold>summary{border-bottom-color:rgba(247,236,213,.2)}
+.fold-body{margin-top:28px;padding:36px;background:rgba(255,249,239,.6);border:1px solid rgba(74,15,28,.12);border-radius:6px}
+.story .fold-body{background:rgba(247,236,213,.04);border-color:rgba(247,236,213,.18)}
+@media(max-width:560px){.fold-body{padding:22px}}
+@media(max-width:560px){.fold>summary h2{font-size:32px}}
+/* Shipment tiles inside the Products dropdown */
+.ship .tiles{grid-template-columns:repeat(2,1fr);gap:18px}
+.ship .tile{border-radius:14px;padding:16px 22px 16px 16px;gap:18px}
+.ship .tile b{font-size:20px}
+.ship .tile span{letter-spacing:.1em;font-size:11px}
+@media(max-width:560px){.ship .tiles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -427,16 +455,18 @@ section[id]{scroll-margin-top:90px}
       <span class="name">KINAL</span>
       <span class="sub">Global Care</span>
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
     <label class="burger" for="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></label>
-    <nav class="main">
-      <a href="#top">Home</a>
-      <a href="#story">About</a>
+  </div>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+  <div class="navbar">
+    <nav class="main" aria-label="Main">
+      <a class="active" href="#top">Home</a>
+      <a href="#story">About Us</a>
       <div class="dd"><a href="#products">Products &#9662;</a><div class="menu"><a href="#/cat/indian-spices">Indian Spices</a><a href="#/cat/indian-herbs">Indian Herbs</a><a href="#/cat/oil-seeds">Oil Seeds</a><a href="#/cat/coconut-products">Coconut Products</a><a href="#/cat/animalandbird-feed">Animal and Bird Feed</a><a href="#/cat/agro-commodities">Agro Commodities</a><a href="#/cat/indian-raisins">Indian Raisins</a><a href="#/cat/fruitsandvegetables">Fruits and Vegetables</a></div></div>
       <a href="#ship">Shipments</a>
       <a href="#certs">Certificates</a>
       <a href="#top">FAQs</a>
-      <a class="btn btn-chilli" href="#cta">Sales Enquiry</a>
+      <a href="#cta">Contact Us</a>
     </nav>
   </div>
 </header>
@@ -470,27 +500,23 @@ section[id]{scroll-margin-top:90px}
   </div>
 </div>
 
-<!-- TRUST STRIP -->
-<div class="trust">
-  <div class="wrap">
-    <div class="reveal" style="--d:0s">Quality<small>Checked at every step</small></div>
-    <div class="reveal" style="--d:.1s">Integrity<small>Honest, transparent deals</small></div>
-    <div class="reveal" style="--d:.2s">Accuracy<small>Full details, always</small></div>
-    <div class="reveal" style="--d:.3s">Commitment<small>Updates until delivery</small></div>
-    <div class="reveal" style="--d:.4s">Collaboration<small>Growing with partners</small></div>
-  </div>
-</div>
-
 <!-- PRODUCT CATEGORIES -->
+<!-- STATS (count up on scroll) -->
+<section class="stats" style="padding:0">
+  <div class="wrap">
+    <div class="reveal" style="--d:0s"><div class="n" data-count="16" data-suffix="+">16+</div><div class="l">Expert team</div></div>
+    <div class="reveal" style="--d:.1s"><div class="n" data-count="30" data-suffix="+">30+</div><div class="l">Countries</div></div>
+    <div class="reveal" style="--d:.2s"><div class="n" data-count="86" data-suffix="+">86+</div><div class="l">Products exported</div></div>
+    <div class="reveal" style="--d:.3s"><div class="n" data-count="10" data-suffix="+">10+</div><div class="l">Years of experience</div></div>
+  </div>
+</section>
+
 <section id="products">
   <div class="wrap">
-    <div class="section-head">
-      <div class="reveal-left">
-        <span class="eyebrow">Our product range</span>
-        <h2>Eight categories, one trusted partner</h2>
-      </div>
-      <p class="reveal" style="--d:.15s">From whole and ground spices to oil seeds, grains and fresh produce, every category is sourced and processed with the same care.</p>
-    </div>
+    <details class="fold" open>
+      <summary><span class="fold-title"><span class="eyebrow">Our product range</span><h2>Eight categories, one trusted partner</h2></span></summary>
+      <div class="fold-body">
+    <div class="section-head"><p class="reveal" style="--d:.15s">From whole and ground spices to oil seeds, grains and fresh produce, every category is sourced and processed with the same care.</p></div>
 
     <div class="cats">
       <a class="cat reveal" style="--d:0s" href="#/cat/indian-spices">
@@ -542,15 +568,38 @@ section[id]{scroll-margin-top:90px}
         <span class="more">Browse &rarr;</span>
       </a>
     </div>
+      </div>
+<!-- SHIPMENTS -->
+<div class="ship" id="ship" style="padding:56px 0;margin-top:56px;border-radius:12px">
+  <div class="wrap">
+    <details class="fold" open>
+      <summary><span class="fold-title"><span class="eyebrow">Shipments</span><h2>Shipped by category</h2></span></summary>
+      <div class="fold-body">
+    <div class="section-head"><p class="reveal" style="--d:.15s">Shipping details, packing and destination support for each product category.</p></div>
+    <div class="tiles">
+      <a class="tile reveal" href="#cta" style="--d:0.00s"><i class="pic" style="--pos:52% 55%"></i><div><b>Spices</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
+      <a class="tile reveal" href="#cta" style="--d:0.06s"><i class="pic" style="--pos:22% 80%"></i><div><b>Herbs</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
+      <a class="tile reveal" href="#cta" style="--d:0.12s"><i class="pic" style="--pos:84% 58%"></i><div><b>Oil Seed</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
+      <a class="tile reveal" href="#cta" style="--d:0.18s"><i class="pic" style="--pos:35% 45%"></i><div><b>Coconut Product</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
+      <a class="tile reveal" href="#cta" style="--d:0.24s"><i class="pic" style="--pos:72% 30%"></i><div><b>Rice and Grains</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
+      <a class="tile reveal" href="#cta" style="--d:0.30s"><i class="pic" style="--pos:90% 80%"></i><div><b>Raisins</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
+      <a class="tile reveal" href="#cta" style="--d:0.36s"><i class="pic" style="--pos:20% 60%"></i><div><b>Fruits and Vegetables</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
+    </div>
+      </div>
+    </details>
+  </div>
+</div>
+    </details>
   </div>
 </section>
 
 <!-- SIGNATURE SPICES -->
 <section class="popular" id="popular">
   <div class="wrap">
+    <details class="fold" open>
+      <summary><span class="fold-title"><span class="eyebrow">Signature spices</span><h2>The essentials buyers <em>ask for</em></h2></span></summary>
+      <div class="fold-body">
     <div class="reveal-left">
-      <span class="eyebrow">Signature spices</span>
-      <h2>The essentials buyers <em>ask for</em></h2>
       <p class="intro">A selection of our most requested whole and ground spices. Each product page has specifications, packaging and enquiry options.</p>
       <a class="btn btn-chilli" href="#/cat/indian-spices">View all spices &rarr;</a>
     </div>
@@ -562,34 +611,36 @@ section[id]{scroll-margin-top:90px}
       <a class="row reveal" style="--d:.32s" href="#/cat/indian-spices"><div class="dot" style="--pos:90% 80%"></div><div><h4>Dry Ginger &amp; Powder</h4><span>Whole and powdered</span></div><div class="arrow">&rarr;</div></a>
       <a class="row reveal" style="--d:.4s" href="#/cat/indian-spices"><div class="dot" style="--pos:20% 60%"></div><div><h4>Chilly &amp; Powder</h4><span>Whole and powdered</span></div><div class="arrow">&rarr;</div></a>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <!-- WHY KINAL -->
 <section class="why" id="why">
   <div class="wrap">
-    <div class="section-head">
-      <div class="reveal-left">
-        <span class="eyebrow">Why Kinal</span>
-        <h2>Transparency, not surprises</h2>
-      </div>
-      <p class="reveal" style="--d:.15s">We have seen the gap between samples and real product in this industry. We close it by being open at every step of the deal.</p>
-    </div>
+    <details class="fold" open>
+      <summary><span class="fold-title"><span class="eyebrow">Why Kinal</span><h2>Transparency, not surprises</h2></span></summary>
+      <div class="fold-body">
+    <div class="section-head"><p class="reveal" style="--d:.15s">We have seen the gap between samples and real product in this industry. We close it by being open at every step of the deal.</p></div>
     <div class="steps">
       <div class="step reveal" style="--d:0s"><div class="badge">01</div><div class="body"><h3>Checks before and during</h3><p>Quality control at each process before the order, and specialists who follow the order through.</p></div></div>
       <div class="step reveal" style="--d:.1s"><div class="badge">02</div><div class="body"><h3>Live updates</h3><p>Live product photos and video updates, with direct involvement of our management for each shipment.</p></div></div>
       <div class="step reveal" style="--d:.2s"><div class="badge">03</div><div class="body"><h3>Honest sourcing</h3><p>We procure carefully from farmers and processors, and share knowledge with buyers openly.</p></div></div>
       <div class="step reveal" style="--d:.3s"><div class="badge">04</div><div class="body"><h3>Fair compensation</h3><p>If a quality issue arises after shipment, we sort it out and compensate fairly, with proof.</p></div></div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <!-- STORY -->
 <section class="story" id="story">
   <div class="wrap">
+    <details class="fold" open>
+      <summary><span class="fold-title"><span class="eyebrow">About Kinal</span><h2>Traditional people with <em>modern thoughts</em></h2></span></summary>
+      <div class="fold-body">
     <div class="reveal-left">
-      <span class="eyebrow">About Kinal</span>
-      <h2>Traditional people with <em>modern thoughts</em></h2>
       <p>Founded in 2015, Kinal Global Care connects India's agricultural strength with the global market, with a focus on healthy soil and safer food.</p>
       <div class="vm">
         <div class="reveal" style="--d:.1s"><b>Vision</b><p>A globally trusted sustainability ecosystem for healthy agriculture and safer food.</p></div>
@@ -600,31 +651,20 @@ section[id]{scroll-margin-top:90px}
       <div class="div-card reveal" style="--d:0s"><h4>Kinal Global Care</h4><p>Quality agro commodities, spices and herbs exported from India.</p></div>
       <div class="div-card reveal" style="--d:.1s"><h4>Kinal Biofertilisers</h4><p>Sustainable inputs that help farmers grow healthier produce.</p></div>
       <div class="div-card reveal" style="--d:.2s"><h4>Kinal VetLife Science</h4><p>Animal nutraceuticals for healthier livestock.</p></div>
-      <div class="div-card reveal" style="--d:.3s"><h4>Core values</h4><p>Quality, Integrity, Accuracy, Commitment, Collaboration.</p></div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- STATS (count up on scroll) -->
-<section class="stats" style="padding:0">
-  <div class="wrap">
-    <div class="reveal" style="--d:0s"><div class="n" data-count="16" data-suffix="+">16+</div><div class="l">Expert team</div></div>
-    <div class="reveal" style="--d:.1s"><div class="n" data-count="30" data-suffix="+">30+</div><div class="l">Countries</div></div>
-    <div class="reveal" style="--d:.2s"><div class="n" data-count="86" data-suffix="+">86+</div><div class="l">Products exported</div></div>
-    <div class="reveal" style="--d:.3s"><div class="n" data-count="10" data-suffix="+">10+</div><div class="l">Years of experience</div></div>
-  </div>
-</section>
 
 <!-- CERTIFICATIONS -->
 <section class="certs" id="certs">
   <div class="wrap">
-    <div class="section-head">
-      <div class="reveal-left">
-        <span class="eyebrow">Memberships &amp; compliance</span>
-        <h2>Complete transparency</h2>
-      </div>
-      <p class="reveal" style="--d:.15s">Our memberships, export certifications and statutory documents are available to verify.</p>
-    </div>
+    <details class="fold" open>
+      <summary><span class="fold-title"><span class="eyebrow">Memberships &amp; compliance</span><h2>Complete transparency</h2></span></summary>
+      <div class="fold-body">
+    <div class="section-head"><p class="reveal" style="--d:.15s">Our memberships, export certifications and statutory documents are available to verify.</p></div>
     <h4 class="reveal">Memberships</h4>
     <div class="chips one-line reveal" style="--d:.1s">
       <a class="chip" href="#certs">Spices Board</a>
@@ -644,30 +684,11 @@ section[id]{scroll-margin-top:90px}
       <a class="stat-card" href="#certs"><i>&#10003;</i>Certificate of Incorporation</a>
       <a class="stat-card" href="#certs"><i>&#10003;</i>GST</a>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- SHIPMENTS -->
-<section class="ship" id="ship">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="reveal-left">
-        <span class="eyebrow">Shipments</span>
-        <h2>Shipped by category</h2>
-      </div>
-      <p class="reveal" style="--d:.15s">Shipping details, packing and destination support for each product category.</p>
-    </div>
-    <div class="tiles">
-      <a class="tile reveal" href="#cta" style="--d:0.00s"><i class="pic" style="--pos:52% 55%"></i><div><b>Spices</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
-      <a class="tile reveal" href="#cta" style="--d:0.06s"><i class="pic" style="--pos:22% 80%"></i><div><b>Herbs</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
-      <a class="tile reveal" href="#cta" style="--d:0.12s"><i class="pic" style="--pos:84% 58%"></i><div><b>Oil Seed</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
-      <a class="tile reveal" href="#cta" style="--d:0.18s"><i class="pic" style="--pos:35% 45%"></i><div><b>Coconut Product</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
-      <a class="tile reveal" href="#cta" style="--d:0.24s"><i class="pic" style="--pos:72% 30%"></i><div><b>Rice and Grains</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
-      <a class="tile reveal" href="#cta" style="--d:0.30s"><i class="pic" style="--pos:90% 80%"></i><div><b>Raisins</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
-      <a class="tile reveal" href="#cta" style="--d:0.36s"><i class="pic" style="--pos:20% 60%"></i><div><b>Fruits and Vegetables</b><span>Packing &amp; shipping</span></div><em class="go">&rarr;</em></a>
-    </div>
-  </div>
-</section>
 
 <!-- CTA with the photograph -->
 <section class="cta" id="cta">
@@ -827,7 +848,7 @@ section[id]{scroll-margin-top:90px}
   var LEAF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/></svg>';
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function photo(it){ return it.img ? '<img src="'+esc(it.img)+'" alt="'+esc(it.name)+'">' : LEAF; }
-  sel.addEventListener('change',function(){ location.hash='#/cat/'+sel.value; });
+  sel.addEventListener('change',function(){ show(sel.value); try{ history.replaceState(null,'','#/cat/'+sel.value); }catch(_){} });
   function grid(slug,c){
     var h='<nav class="crumbs"><a href="#top">Home</a> / <a href="#products">Products</a> / <b>'+esc(c.name)+'</b></nav>'+
       '<span class="eyebrow">Product category</span><h1>'+esc(c.name)+'</h1><p class="sub-intro">'+esc(c.intro)+'</p>';
@@ -875,6 +896,29 @@ section[id]{scroll-margin-top:90px}
     var m=location.hash.match(/^#\/cat\/([^\/]+)(?:\/([^\/]+))?$/);
     if(m){ show(m[1], m[2]); } else { close(); }
   }
+  /* Click handling that does not rely on hash changes (works inside the artifact viewer too) */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var h=a.getAttribute('href');
+    var m=h.match(/^#\/cat\/([^\/]+)(?:\/([^\/]+))?$/);
+    if(m){
+      e.preventDefault();
+      show(m[1],m[2]);
+      try{ history.replaceState(null,'',h); }catch(_){}
+      return;
+    }
+    if(h.length<2) return;
+    var t=document.getElementById(h.slice(1));
+    if(!t) return;
+    e.preventDefault();
+    close();
+    var d=t.closest('details'); while(d){ d.open=true; d=d.parentElement?d.parentElement.closest('details'):null; }
+    var f=t.querySelector('details.fold'); if(f) f.open=true;
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    try{ history.replaceState(null,'',h); }catch(_){}
+    var nt=document.getElementById('nav-toggle'); if(nt) nt.checked=false;
+  },true);
   window.addEventListener('hashchange', route);
   route();
 })();
